@@ -21,7 +21,7 @@ x$period <- cut(x$year, c(-Inf, 1850, 1900, 1950, 1980, 1990, 2000, 2010, 2020),
                 labels = c("Through 1850", "1851-1900", "1901-1950", "1951-1980", "1981-1990",
                            "1991-2000", "2001-2010", "2011-2020"))
 x$format <- sub("^(Women's |Youth )", "", x$type_of_match)
-x$international <- x$format %in% c("Test", "ODI", "T20I")
+x$international_format <- x$format %in% c("Test", "ODI", "T20I")
 x$format[x$format %in% c("Twenty20", "T20I")] <- "T20"
 stopifnot(x$format %in% c("First-class", "Test", "ODI", "T20"))
 grounds <- read.csv("data/grounds.csv")

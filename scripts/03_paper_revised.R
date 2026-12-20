@@ -32,9 +32,9 @@ values <- c(MatchCount = count(all_games$n), MainGap = decimal(all_games$pp), Ma
             TotalNet = count(net[["All"]]), FieldShare = round(100 * net[["Field"]] / net[["All"]]),
             BatShare = decimal(all_games$bat_pct), StageGap = decimal(stage),
             RatioEstimate = decimal(100 * all_games$pp / stage))
-formats <- c("All", "Test", "FC", "ODI", "T20", "International", "Domestic", "Day", "Evening",
+formats <- c("All", "Test", "FC", "ODI", "T20", "IntlFormat", "OtherFormat", "Day", "Evening",
              "DL", "Standard", "TestClose", "TestFar", "ODIClose", "ODIFar", "Bat", "Field")
-labels <- c("All matches", "Tests", "Other first-class", "ODIs", "T20s", "International", "Domestic",
+labels <- c("All matches", "Tests", "Other first-class", "ODIs", "T20s", "Test, ODI or T20I", "Other matches",
             "Day", "Day/night", "ODI, revised target", "Other ODI", "Tests, gap $\\leq 15$", "Tests, gap $>15$",
             "ODIs, gap $\\leq 15$", "ODIs, gap $>15$", "Chose to bat", "Chose to field")
 order_groups <- c(levels(x$period), sort(unique(x$continent[!is.na(x$continent) & x$continent != ""])),
@@ -64,7 +64,7 @@ write_table(data.frame(Team = teams[rownames(b)], "Toss wins" = count(b$wins), M
                        "Two-sided $p$" = sprintf("%.3f", b$p), "Holm-adjusted $p$" = sprintf("%.3f", b$holm),
                        check.names = FALSE), "balance")
 write_table(match_table(a[formats, ], labels), "outcomes",
-            c("Overall and by format" = 5, "Competition" = 2, "Limited overs" = 2,
+            c("Overall and by format" = 5, "Source format" = 2, "Limited overs" = 2,
               "Target revision" = 2, "Rating gap" = 4, "Toss winner's decision" = 2))
 write_table(match_table(g[order_groups, ], order_groups), "groups",
             c("Start year" = nlevels(x$period), "Continent" = sum(!order_groups %in% c(levels(x$period), month.name)),

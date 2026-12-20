@@ -11,7 +11,7 @@ is 1.80 percentage points (0.89 to 2.72). The revised estimate is 1.78
 The archived analysis pools both evening labels. We retain that definition
 in the upstream recode. The original limited-overs comparison is 117 net wins
 in 3,556 day/night matches versus −25 in 11,223 day matches. The difference
-is 3.51 points (−0.23 to 7.26). Including domestic women's T20s and removing
+is 3.51 points (−0.23 to 7.26). Including matches labeled women's T20 and removing
 the toss announcement gives 3.56 points (−0.11 to 7.22). These comparisons
 mix competitions and venues. The labels cannot establish a start time or a
 causal effect of moving a match to daylight.

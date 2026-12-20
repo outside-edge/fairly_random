@@ -133,17 +133,19 @@ We find an advantage of \MainGap{} percentage points. This measures how well tea
 
 \section{Data}
 
-We collected \RawCount{} ESPNcricinfo match records in June 2020 using a purpose-built library \citep{Willis_python-espncricinfo_A_Python_2022}. We study Tests, other first-class matches, one-day internationals (ODIs), and Twenty20 matches (T20s). We include men's, women's, and youth matches, including domestic women's T20s. We identify matches by scorecard URL. The retained matches span 1822 to May 2020, with gaps in coverage.
+We collected \RawCount{} ESPNcricinfo match records in June 2020 using a purpose-built library \citep{Willis_python-espncricinfo_A_Python_2022}. We study Tests, other first-class matches, one-day internationals (ODIs), and Twenty20 matches (T20s). We include men's, women's, and youth matches, including matches labeled women's T20. We identify matches by scorecard URL. The retained matches span 1822 to May 2020, with gaps in coverage.
 
 We exclude \OtherFormat{} List A and T10 records, \Awarded{} uncontested choices identified in \href{https://cricsheet.org/}{Cricsheet}'s 2016--2019 County Championship data, \NoPlay{} matches without a result or play, and one record reporting only a toss announcement. Of the remaining records, \MissingToss{} lack a toss winner and \InvalidToss{} identify neither participant as the winner. This leaves \MatchCount{} matches. We require a valid toss winner. Every retained scorecard also records a choice.
 
 We compared historical exports by scorecard. A previous version of the collection software could assign the second team when the toss winner was missing. We recovered one assignment using a later export and the \href{https://www.pcb.com.pk/match_detail.php?match_id=7326}{Pakistan Cricket Board scorecard}. Sri Lanka Women won the toss and batted against Pakistan Women on April 17, 1998. We also corrected \CenturyCount{} first-class records dated a century too late and one conflicting start date. We use the corrected dates to order matches and link ratings.
 
+We checked the scorecards against the full Cricsheet archive. Our \href{https://github.com/outside-edge/fairly_random/blob/master/docs/validation.md}{validation report} details the overlap and disagreements. We group games by the recorded format. National teams can play matches without official international status, so this grouping cannot identify every game between national teams.
+
 For ODIs and T20s, we group the source labels \emph{day/night match} (\MixedCount{}) and \emph{night match} (\NightCount{}) into a single day/night category. We compare these \EveningCount{} matches with \DayCount{} labeled \emph{day match}. The labels alone tell us neither the local start time nor how much of each innings took place after sunset.
 
 \section{Is the Toss Random?}
 
-If each team has an equal chance, a side identified before the toss should win about half the tosses. We count each match once per check. The home side is the team designated by the source. For international matches we also ask whether a team wins more often when both on-field umpires share its country. We require two recorded country matches and omit television umpires.
+If each team has an equal chance, a side identified before the toss should win about half the tosses. We count each match once per check. The home side is the team designated by the source. For Tests, ODIs, and T20Is we also ask whether a team wins more often when both on-field umpires share its country. We require two recorded country matches and omit television umpires.
 
 For men's Tests and ODIs we use positive ICC ratings for both teams from the previous calendar month in the same format. Equal ratings give no underdog. We keep those games when comparing matches with small and large rating gaps.
 

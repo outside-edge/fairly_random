@@ -101,7 +101,7 @@ choice filter is unnecessary. Every eligible match has a known choice.
 
 Starting from 35,357 matches we remove 595129, whose result only says
 Mpumalanga Under-15s won the toss and elected to field. We add 1,336
-women's domestic T20s missed by the old label filter and restore 67505.
+matches labeled women's T20 missed by the old label filter and restore 67505.
 This gives 36,693. The common sample of 35,356 has
 a 1.80 point advantage, compared with 1.78 overall. We retain explicit youth
 matches. We pool `night match` with `day/night match` in `lighting` and
@@ -124,7 +124,8 @@ games and 595 precede 1850.
 - All 23 [youth candidates](raw/toss_candidates.csv) say the batting side
   won and chose to bat. That pattern is compatible with a default. Keep
   these separate until independently confirmed.
-- Another 1,237 have only the team 2 fallback and 11 lack even that.
+- One more has a [single archival report](../docs/validation.md).
+  Another 1,236 have only the team 2 fallback and 11 lack even that.
   All 1,271 unresolved cases remain excluded. One additional missing
   winner formerly failed the choice filter and 10 came from women's T20s.
   This explains the revised 1,282.
@@ -164,7 +165,7 @@ winners agree. This check only covers 2016–2019 in that competition.
 
 The four [balance tests](../R/balance.R) use a single comparison per match.
 The home check uses the source's designation. The umpire check requires
-both on-field countries to match one international side after removing
+both on-field countries to match one side in a Test, ODI or T20I after removing
 women's and youth suffixes. Prior games follow corrected start dates within
 team IDs. We omit ambiguous same-day sequences and require exactly one
 prior winner. We repeat that selection in 4,999 simulated schedules.

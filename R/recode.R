@@ -51,6 +51,10 @@ reconcile_toss <- function(raw, later) {
   log$action <- ifelse(log$legacy_team2_default, "exclude: fallback team 2", "exclude: no winner observed")
   log$source <- cards$source[match(log$id, cards$id)]
   log$action[!is.na(log$source)] <- "exclude: possible batting-first default"
+  log$action[log$id == 220410] <- "exclude: single archival report, modern record blank"
+  log$source[log$id == 220410] <- paste0(
+    "https://i.imgci.com/db/ARCHIVE/1970S/1970/R-O-W_IN_ENG/", "R-O-W_ENG_17-22JUN1970.html"
+  )
   # PCB scorecard 7326 and the later ESPN export agree about the winner.
   confirmed <- which(log$id == 67505)
   row <- idx[confirmed]

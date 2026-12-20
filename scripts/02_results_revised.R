@@ -10,7 +10,7 @@ close <- !is.na(x$gap) & x$gap <= 15
 far <- !is.na(x$gap) & x$gap > 15
 groups <- list(
   All = rep(TRUE, nrow(x)), Test = test, FC = x$format == "First-class", ODI = odi, T20 = x$format == "T20",
-  International = x$international, Domestic = !x$international,
+  IntlFormat = x$international_format, OtherFormat = !x$international_format,
   Day = limited & day, Evening = limited & !day, DL = odi & dl, Standard = odi & !dl,
   TestClose = test & close, TestFar = test & far, ODIClose = odi & close, ODIFar = odi & far,
   Bat = x$bat, Field = !x$bat, Common = x$archive == "included", Added = x$type_of_match == "Women's T20"

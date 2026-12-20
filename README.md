@@ -71,6 +71,9 @@ edit `DESCRIPTION`, install the packages in the project library, run
 
 ## Independent checks
 
+- [External validation](docs/validation.md) compares the revised sample
+  with the full Cricsheet archive and checks individual scorecards.
+
 - `make replication` rebuilds both alternate CSVs with the dplyr script and
   checks every winner against the source. This uses the locked dplyr, readr, lubridate
   and broom. The alternate sample uses a different snapshot from the paper.

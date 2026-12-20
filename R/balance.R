@@ -56,7 +56,7 @@ balance_tests <- function(x, draws) {
   # For the nationality diagnostic restrict to two known on-field officials.
   country <- function(name) sub(" (Women|Under-19s|Young Cricketers)$", "", name)
   both <- function(team) {
-    x$international & x$umpire_1_country == country(team) & x$umpire_2_country == country(team)
+    x$international_format & x$umpire_1_country == country(team) & x$umpire_2_country == country(team)
   }
   result <- rbind(
     home = side_test(won, x$home_team_id == x$team1_id, x$home_team_id == x$team2_id),
