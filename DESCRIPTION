@@ -1,0 +1,22 @@
+Package: fairlyrandom
+Type: Project
+Title: Fairly Random
+Version: 0.1.0
+Description: Analysis and manuscript on the advantage of winning the toss in cricket.
+Encoding: UTF-8
+Imports:
+    broom,
+    dplyr,
+    fixest,
+    ggplot2,
+    jsonlite,
+    kableExtra,
+    knitr,
+    lubridate,
+    magrittr,
+    readr,
+    scales,
+    stringr
+Suggests:
+    lintr,
+    renv

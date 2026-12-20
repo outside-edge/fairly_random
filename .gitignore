@@ -10,3 +10,5 @@ dev/
 assymetry.Rproj
 .RData
 asymmetry.Rproj
+/ms/build/
+/data/derived/

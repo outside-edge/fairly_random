@@ -1,4 +1,4 @@
-library(tidyverse)
+source("R/recode.R")
 library(readr)
 library(ggplot2)
 library(magrittr)
@@ -123,7 +123,7 @@ match <- match %>%
 # Fix Day/Night
 match <- match %>%
   mutate(
-    day_n_night = if_else(day_n_night == "night match", "day/night match", day_n_night)
+    day_n_night = recode_lighting(day_n_night)
   )
 
 # Go for exact match
@@ -226,32 +226,21 @@ match[, c("ground_id", "country", "continent", "latitude", "longitude")] <-
 # Let us add a unique ID
 match$mid <- 1:nrow(match)
 
-# Outcomes
-
-# Drawn Matches
-match$draw <- 1*grepl("Match drawn", match$outcome)
-
-# %%
-# Win toss, win game
-match$team1_win_toss <- 1*(match$team1_id == match$win_toss)
-match$team2_win_toss <- 1*(match$team2_id == match$win_toss)
-
+# The alternate analysis gives draws half credit and records ties as two non-wins.
+stopifnot(!anyDuplicated(match$url), !anyDuplicated(match$match_id),
+          match$team1_id != match$team2_id,
+          with(match, win_game == 0 | win_game == team1_id | win_game == team2_id))
 match <- match %>%
   mutate(
-    team1_win_game = case_when(
-      team1_id == win_game ~ 1,
-      draw == 1 ~ 0.5,
-      TRUE ~ 0
-    ),
-    team2_win_game = case_when(
-      team1_id == win_game ~ 1,
-      draw == 1 ~ 0.5,
-      TRUE ~ 0
-    )
+    draw = as.integer(grepl("Match drawn", outcome)),
+    win_toss = if_else(win_toss == team1_id | win_toss == team2_id, win_toss, NA_real_),
+    team1_win_toss = as.integer(team1_id == win_toss),
+    team2_win_toss = as.integer(team2_id == win_toss),
+    team1_win_game = if_else(draw == 1, 0.5, as.numeric(team1_id == win_game)),
+    team2_win_game = if_else(draw == 1, 0.5, as.numeric(team2_id == win_game)),
+    win_toss_win_game = win_toss == win_game
   )
-
-# Win toss and win game
-match$win_toss_win_game <- ((match$team1_win_toss & match$team1_win_game==1) | (match$team2_win_toss & match$team2_win_game==1))
+stopifnot(with(match, team1_win_game + team2_win_game == (win_game != 0 | draw == 1)))
 
 # Home country
 match$team1_home_country  <- match$country == match$team1
@@ -260,10 +249,7 @@ match$team1_home_country[!match$team1_home_country & !match$team2_home_country] 
 match$team2_home_country[is.na(match$team1_home_country)] <- NA
 
 # Home country wins toss
-match$home_wins_toss  <- 0
-match$home_wins_toss[!is.na(match$team1_home_country) & match$team1_home_country & match$team1_win_toss] <- 1
-match$home_wins_toss[!is.na(match$team1_home_country) & match$team2_home_country & match$team2_win_toss] <- 1
-match$home_wins_toss[is.na(match$team1_home_country)] <- NA
+match$home_wins_toss <- ifelse(match$team1_home_country, match$team1_win_toss, match$team2_win_toss)
 
 # %%
 # Umpiring
@@ -309,11 +295,14 @@ match$team2_umpire <- rowSums(cbind(match$team2_umpire1, match$team2_umpire2, ma
 
 # Margin of victory
 # number of runs, balls, wickets, innings
+margin_number <- function(outcome, pattern) {
+  as.numeric(str_match(outcome, regex(pattern, ignore_case = TRUE))[, 2])
+}
 match <- match %>%
   mutate(
-    runs = as.numeric(sub(".*won by an innings and (\\d+) runs.*", "\\1", match$outcome, ignore.case = TRUE)),
-    wickets = as.numeric(sub(".*won by (\\d+) wickets.*", "\\1", match$outcome, ignore.case = TRUE)),
-    balls_remaining = as.numeric(sub(".*with (\\d+) balls remaining.*", "\\1", match$outcome, ignore.case = TRUE)),
+    runs = margin_number(outcome, "won by an innings and (\\d+) runs"),
+    wickets = margin_number(outcome, "won by (\\d+) wickets"),
+    balls_remaining = margin_number(outcome, "with (\\d+) balls remaining"),
     dl_method = ifelse(grepl("D/L method", match$outcome, ignore.case = TRUE), 1, 0),
     innings = ifelse(grepl("won by an innings", match$outcome, ignore.case = TRUE), 1, 0)
   )

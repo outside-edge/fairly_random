@@ -1,6 +1,7 @@
 # %%
 ###################################################
 rm(list = ls())
+source("../R/recode.R")
 # devtools::install_github("apoorvalal/LalRUtils")
 library(LalRUtils)
 LalRUtils::libreq(tidyverse, stargazer2, lfe, rio,
@@ -104,7 +105,7 @@ match[, men_type_of_match  :=  ifelse(women | youth | unofficial,
   paste0("WYU", type_of_match), type_of_match)]
 match$men_type_of_match %>% table
 # Fix Day/Night
-match[, day_n_night := ifelse(day_n_night=="night match", "day/night match", day_n_night)]
+match[, day_n_night := recode_lighting(day_n_night)]
 # Go for exact match
 # Unique_ID1, Unique_ID2
 match[, team1_spid  := tolower(paste0(men_type_of_match, team1, month, year))]
