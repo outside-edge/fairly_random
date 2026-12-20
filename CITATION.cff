@@ -1,0 +1,31 @@
+# Generated from https://github.com/soodoku/soodoku.github.io/blob/main/research/catalog.json
+# Edit the catalog, not this file.
+cff-version: 1.2.0
+message: If you use these materials, please cite the paper.
+title: "Replication materials for: Fairly Random: The Effect of Winning the Toss on Winning the Match"
+authors:
+  - given-names: "Apoorva"
+    family-names: "Lal"
+  - given-names: "Derek"
+    family-names: "Willis"
+  - given-names: "Gaurav"
+    family-names: "Sood"
+  - given-names: "Avidit"
+    family-names: "Acharya"
+repository-code: "https://github.com/outside-edge/fairly_random"
+url: "https://gsood.com/research/fairly-random-the-effect-of-winning-the-toss-on-winning-the-match/"
+preferred-citation:
+  type: article
+  title: "Fairly Random: The Effect of Winning the Toss on Winning the Match"
+  authors:
+    - given-names: "Apoorva"
+      family-names: "Lal"
+    - given-names: "Derek"
+      family-names: "Willis"
+    - given-names: "Gaurav"
+      family-names: "Sood"
+    - given-names: "Avidit"
+      family-names: "Acharya"
+  journal: "Journal of Sports Analytics"
+  year: 2023
+  url: "https://gsood.com/research/fairly-random-the-effect-of-winning-the-toss-on-winning-the-match/"
