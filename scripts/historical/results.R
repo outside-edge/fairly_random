@@ -8,15 +8,16 @@ library(LalRUtils)
 LalRUtils::libreq(tidyverse, data.table, stargazer2, broom, fixest,
   lfe, fastDummies, patchwork, purrr, kableExtra, xtable,
   rio, magrittr, janitor, knitr, ggrepel)
-source("00_func.R")
+source("helpers.R")
 theme_set(lal_plot_theme())
 options(repr.plot.width=12, repr.plot.height=9)
 set.seed(42)
 outf = 'latex'
 ## -----------------------------------------------------------------------------
 # %% paths
-outdir = file.path("../output")
-regsamp = readRDS(file.path("../data/regression_sample.rds"))
+tab_dir <- "../../tabs/historical"
+fig_dir <- "../../figs/historical"
+regsamp = readRDS(file.path("../../data/regression_sample.rds"))
 
 regsamp[, last_outcome := lag(wingame), by = name]
 regsamp[, last_toss    := lag(wintoss), by = name]
@@ -130,7 +131,7 @@ ts_counts %<>% mutate(lab = glue::glue("{n_matches_time}\n{round(pct_matches_tim
 
 
 # %%
-ggsave(file.path(outdir, 'matchcounts.pdf'), p0, width = 5, height = 7.5, device = cairo_pdf)
+ggsave(file.path(fig_dir, 'matchcounts.pdf'), p0, width = 5, height = 7.5, device = cairo_pdf)
 
 
 # %% balance checks
@@ -183,7 +184,7 @@ binom.test(homet[[2]], homet[[4]], p = .5)$p.value
 # print(
 #   xtable(bal_table, type = 'latex', label = 'table:baltab', caption = 'balance table'),
 #   include.rownames=FALSE,
-#   file = file.path(outdir, 'baltab.tex'))
+#   file = file.path(tab_dir, 'baltab.tex'))
 # %%
 
 # reg_by_group2(regsamp[!is.na(homecountry)], time_unit, wintoss ~ home_country)
@@ -239,7 +240,7 @@ stargazer(reduced_form, rf1, rf2, rf3,
   notes = "Cluster-Robust Standard Errors (by match)",
   dep.var.labels.include = FALSE,
   type = outf,
-  out = file.path(outdir, 'reduced_form_table.tex'))
+  out = file.path(tab_dir, 'reduced_form_table.tex'))
 
 # %% workhorse fns
 reg_by_group = function(df, groupvar, fml){
@@ -271,7 +272,7 @@ stargazer(rf_intl_domestic, rf_dn, omit.table.layout = 'sn',
     rf_intl_domestic[[1]]$N/2, rf_intl_domestic[[2]]$N/2,
     rf_dn[[1]]$N/2, rf_dn[[2]]$N/2)),
   type = outf,
-  out = file.path(outdir, 'reduced_form_het.tex')
+  out = file.path(tab_dir, 'reduced_form_het.tex')
   )
 
 # %%
@@ -335,7 +336,7 @@ reg_by_group2(regsamp[continent != "" & !is.na(continent)], continent,
 p_rf_het = ((p_intl_domestic | p_dn) / p_matchtype /  p_bygeo) +
   plot_annotation('Heterogeneous Treatment Effects of the Toss on Win Probability')
 
-ggsave(file.path(outdir, 'reduced_form_by_matchtype.pdf'), p_rf_het,
+ggsave(file.path(fig_dir, 'reduced_form_by_matchtype.pdf'), p_rf_het,
   height = 15, width = 10, device = cairo_pdf)
 
 # %% over time by format
@@ -388,7 +389,7 @@ ggsave(file.path(outdir, 'reduced_form_by_matchtype.pdf'), p_rf_het,
 p_rf_het = (p_overtime / p_test_time  / p_fc_time / ( p_odi_time | p_t20_time )) +
   plot_annotation('Heterogeneous Treatment Effects of the Toss on Win Probability by Format Over Time')
 
-ggsave(file.path(outdir, 'reduced_form_by_format_overtime.pdf'), p_rf_het,
+ggsave(file.path(fig_dir, 'reduced_form_by_format_overtime.pdf'), p_rf_het,
   height = 15, width = 12, device = cairo_pdf)
 
 # %%
@@ -443,7 +444,7 @@ eng = regsamp[country == "England" & month != 3]
 )
 
 # %%
-ggsave(file.path(outdir, 'reduced_form_by_rank_dl_season.pdf'), p_rf_het3,
+ggsave(file.path(fig_dir, 'reduced_form_by_rank_dl_season.pdf'), p_rf_het3,
   height = 10, width = 10, device = cairo_pdf)
 
 # %%
@@ -474,7 +475,7 @@ sortedeffects_od <- spe(fm = fml, data = het_te_wide[type_of_match == "ODI"],
         b = 100, bc = TRUE)
 toc()
 # %%
-pdf(file.path(outdir, 'het_rank_te_odi.pdf'))
+pdf(file.path(fig_dir, 'het_rank_te_odi.pdf'))
 plot(x = sortedeffects_od, ylim = c(-.05, 0.05), ylab = "Change in Probability from Winning the Toss",
   main = "ATE and Sorted Effect of Toss on Win Probability \n One-day Matches with ELO rankings",
   sub = "Logit ; het-TE by rank, last outcome and toss, and team dummies")
@@ -484,7 +485,7 @@ sortedeffects_test <- spe(fm = fml, data = het_te_wide[type_of_match == "TEST"],
         var = "wintoss", method = "logit", us = seq(5, 95, 5)/100,
         b = 100, bc = TRUE)
 # %%
-pdf(file.path(outdir, 'het_rank_te_test.pdf'))
+pdf(file.path(fig_dir, 'het_rank_te_test.pdf'))
 plot(x = sortedeffects_test, ylim = c(-.05, 0.1), ylab = "Change in Probability from Winning the Toss",
   main = "ATE and Sorted Effect of Toss on Win Probability \n Test Matches with ELO rankings",
   sub = "Logit ; het-TE by ranks, last outcome and toss, and team dummies")
@@ -533,7 +534,7 @@ dev.off()
 p_fs_het = ((p_intl_domestic | p_dn) / p_matchtype /  p_bygeo) +
   plot_annotation('Heterogeneous Treatment Effects of the Toss on Choice to Bat First')
 
-ggsave(file.path(outdir, 'first_stage_by_matchtype.pdf'), p_fs_het,
+ggsave(file.path(fig_dir, 'first_stage_by_matchtype.pdf'), p_fs_het,
   height = 15, width = 10, device = cairo_pdf)
 
 # %% over time by format
@@ -585,7 +586,7 @@ ggsave(file.path(outdir, 'first_stage_by_matchtype.pdf'), p_fs_het,
 p_fs_het = (p_overtime / p_test_time  / p_fc_time / ( p_odi_time | p_t20_time )) +
   plot_annotation('Heterogeneous Treatment Effects of the Toss on Bat Choice by Format Over Time')
 
-ggsave(file.path(outdir, 'first_stage_by_format_overtime.pdf'), p_fs_het,
+ggsave(file.path(fig_dir, 'first_stage_by_format_overtime.pdf'), p_fs_het,
   height = 15, width = 12, device = cairo_pdf)
 
 # %%
@@ -632,5 +633,5 @@ eng = regsamp[country == "England" & month != 3]
 )
 
 # %%
-ggsave(file.path(outdir, 'first_stage_by_rank_dl_season.pdf'), p_fs_het3,
+ggsave(file.path(fig_dir, 'first_stage_by_rank_dl_season.pdf'), p_fs_het3,
   height = 10, width = 20, device = cairo_pdf)

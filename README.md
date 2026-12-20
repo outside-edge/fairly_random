@@ -2,7 +2,7 @@
 
 Apoorva Lal, Derek Willis, Gaurav Sood, and Avidit Acharya
 
-[Working draft](ms/cricket_paper.pdf) · [Analysis audit](docs/audit.md) · [Missing tosses](docs/missing.md) · [Data](data/README.md)
+[Working draft](ms/cricket_paper.pdf) · [Analysis audit](data/README.md#historical-audit) · [Missing tosses](tabs/missing.md) · [Data](data/README.md)
 
 ## Question and motivation
 
@@ -53,14 +53,23 @@ The analysis saves full-precision R objects in `data/derived/`. Use
 [comparison plot](figs/contrasts.png) from those same estimates.
 `make analysis` regenerates the exhibits and audit without compiling LaTeX.
 
-| Path | Contents |
+Run from the repository root. The numbered scripts execute in order.
+They read and write files. The [R functions](R/) take their inputs as arguments.
+
+| Stage | What it produces |
 |---|---|
-| [Reconciliation](data/README.md#revised-sample) | Source decisions and coverage |
-| [Recode](scripts/01_recode.R) and [rules](R/recode.R) | One match per scorecard, corrected dates, ratings and schedule |
-| [Balance checks](R/balance.R) and [results](tabs/balance.tex) | Four checks on assignment |
-| [Analysis](scripts/02_results_revised.R) | [Estimates](tabs/outcomes.tex), [contrasts](figs/contrasts.pdf) and [additional groups](tabs/groups.tex) |
-| [Paper inputs](scripts/03_paper_revised.R) | Adjusted estimates and [generated manuscript values](tabs/results.tex) |
-| [Historical audit](scripts/01_audit.R) | Benchmarks in `data/derived/audit.rds` |
+| [01 Recode](scripts/01_recode.R) | One row per retained match, [source decisions](data/README.md#revised-sample), exclusions and evidence logs |
+| [02 Estimate](scripts/02_estimate.R) | Win gaps, subgroup comparisons and [balance checks](R/balance.R) |
+| [03 Profile missing tosses](scripts/03_missing.R) | [Coverage by era, format and team, with bounds](tabs/missing.md) |
+| [04 Build exhibits](scripts/04_exhibits.R) | Adjusted models, [tables and manuscript values](tabs/) and [figures](figs/) |
+| [05 Audit](scripts/05_audit.R) | Historical estimates in `data/derived/audit.rds` and checks against the submitted sample |
+
+`make revised` runs 01–02. `make exhibits` runs 01–04. `make analysis` runs all five.
+[Source refreshes](scripts/sources/) require external inputs. [Independent checks](scripts/checks/)
+use separate snapshots. Keep [historical scripts](scripts/historical/) out of the build.
+They can overwrite the original regression sample. The folders named
+`historical` in `tabs/` and `figs/` preserve earlier working exhibits.
+The `fin_submission` folders preserve the exhibits the submitted paper used.
 
 The [manuscript workflow](https://github.com/outside-edge/fairly_random/actions/workflows/manuscript.yml)
 runs on pushes to master, pull requests, and manual dispatch. It restores
@@ -78,7 +87,7 @@ checkout or live website is required to compile the paper.
 
 ## Independent checks
 
-- [External validation](docs/validation.md) compares the revised sample
+- [External validation](data/README.md#external-validation) compares the revised sample
   with the full Cricsheet archive and checks individual scorecards.
 
 - `make replication` rebuilds both alternate CSVs with the dplyr script and

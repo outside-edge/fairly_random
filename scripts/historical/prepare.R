@@ -1,7 +1,7 @@
 # %%
 ###################################################
 rm(list = ls())
-source("../R/recode.R")
+source("../../R/recode.R")
 # devtools::install_github("apoorvalal/LalRUtils")
 library(LalRUtils)
 LalRUtils::libreq(tidyverse, stargazer2, lfe, rio,
@@ -12,7 +12,7 @@ options(repr.plot.width=12, repr.plot.height=9)
 
 # %%
 # setwd(root)
-datadir = file.path("../data/")
+datadir = file.path("../../data/")
 
 # %% input data
 odi_ranks  <- fread(file.path(datadir,"rankings_odi.csv"))

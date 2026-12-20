@@ -4,14 +4,15 @@ library(LalRUtils)
 LalRUtils::libreq(tidyverse, data.table, stargazer2, broom, fixest,
   lfe, ivmodel, fastDummies, patchwork, purrr, kableExtra, xtable,
   rio, magrittr, janitor, knitr, ggrepel)
-source("00_func.R")
+source("helpers.R")
 theme_set(lal_plot_theme())
 options(repr.plot.width=12, repr.plot.height=9)
 set.seed(42)
 outf = 'latex'
 # %% long data
-outdir = file.path("../output/iv/")
-regsamp = readRDS("../data/regression_sample.rds")
+tab_dir <- "../../tabs/historical"
+fig_dir <- "../../figs/historical"
+regsamp = readRDS("../../data/regression_sample.rds")
 # %%
 fstatrow = function(m) round(m$stage1$iv1fstat[[1]][['F']], 2)
 marker = function (name, yesno) return(c(name, map_chr(yesno, function(x) ifelse(x, "$\\checkmark$", ""))))
@@ -73,7 +74,7 @@ stargazer(ols, ols0, ols1,
   column.labels   = c("OLS", "First-Stage", "IV"),
   column.separate = c(3, 1, 3),
   type = outf,
-  out = file.path(outdir, 'iv_table.tex'))
+  out = file.path(tab_dir, 'iv_table.tex'))
 
 # %%
 iv_intl_domestic = reg_by_group(
@@ -97,7 +98,7 @@ stargazer(iv_intl_domestic, iv_dn, omit.table.layout = 'sn',
     iv_intl_domestic[[1]]$N/2, iv_intl_domestic[[2]]$N/2,
     iv_dn[[1]]$N/2, iv_dn[[2]]$N/2)),
   type = outf,
-  out = file.path(outdir, 'iv_het.tex')
+  out = file.path(tab_dir, 'iv_het.tex')
   )
 
 # %% subgroup figs
@@ -136,7 +137,7 @@ stargazer(iv_intl_domestic, iv_dn, omit.table.layout = 'sn',
   plot_annotation('Heterogeneous Treatment Effects of batting first on Win Probability')
 )
 
-ggsave(file.path(outdir, 'iv_by_matchtype.pdf'), p_iv_het,
+ggsave(file.path(fig_dir, 'iv_by_matchtype.pdf'), p_iv_het,
   height = 10, width = 10, device = cairo_pdf)
 
 # %% over time match
@@ -183,7 +184,7 @@ ggsave(file.path(outdir, 'iv_by_matchtype.pdf'), p_iv_het,
 (p_overtime = (p_overtime / p_overtime_test / p_overtime_fc / (p_overtime_od | p_overtime_t20)) +
   plot_annotation(title = "The First-batter advantage over time by format"))
 
-ggsave(file.path(outdir, 'iv_by_matchtype_overtime.pdf'), p_overtime,
+ggsave(file.path(fig_dir, 'iv_by_matchtype_overtime.pdf'), p_overtime,
   height = 15, width = 15, device = cairo_pdf)
 
 # %%
@@ -226,7 +227,7 @@ eng = regsamp[country == "England" & month != 3]
 p_iv_het3 = ((p_rank_test | p_rank_odi | p_dl) /  p_season) +
   plot_annotation('First Batter Advantage by Rank, Rain Interruptions, and Seasonality')
 
-ggsave(file.path(outdir, 'iv_by_rank_dl_season.pdf'), p_iv_het3,
+ggsave(file.path(fig_dir, 'iv_by_rank_dl_season.pdf'), p_iv_het3,
   height = 10, width = 10, device = cairo_pdf)
 
 
@@ -239,7 +240,7 @@ p_season_fs = reg_by_group2(eng, month,
     ann_coefplotter(., "First Stage by Month of the year (in England)") + coord_flip()
 
 
-ggsave(file.path(outdir, 'first_stage_season.pdf'), p_season_fs,
+ggsave(file.path(fig_dir, 'first_stage_season.pdf'), p_season_fs,
     height = 5, width = 8, device = cairo_pdf)
 
 # %%
@@ -251,7 +252,7 @@ ggsave(file.path(outdir, 'first_stage_season.pdf'), p_season_fs,
     mutate(group = as.factor(group)) %>%
     ann_coefplotter(., "First Stage by Continent")
 )
-ggsave(file.path(outdir, 'first_stage_continent.pdf'), p_conti_fs,
+ggsave(file.path(fig_dir, 'first_stage_continent.pdf'), p_conti_fs,
     height = 5, width = 8, device = cairo_pdf)
 
 # %%

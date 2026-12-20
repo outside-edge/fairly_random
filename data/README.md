@@ -19,7 +19,7 @@ Both return `e03b2232b499f127acb66be19228f5555facaee1da4f02fb54c422534d842240`.
 Use the scorecard URL as the join key. Two older rows share ID 881723.
 The Barbados XI game points to 851511 and the Thailand Women game to 881723.
 The historical codes for batting and fielding are 1 and 2. A zero in
-`win_game` means no winner recorded. See the [audit](../docs/audit.md)
+`win_game` means no winner recorded. See the [audit](#historical-audit)
 before interpreting those rows.
 
 | File | Role |
@@ -40,6 +40,12 @@ The script matches scorecard numbers, checks dates and removes the suffix
 “ Women” from team names for comparison. It prints separate decision tables
 for the two snapshots. The overlap excludes games absent from either file.
 
+The later CSV shares 35,322 URLs with the historical sample. Winner IDs
+agree, but 9,303 choices change from bat to field and 4,462 format labels
+are empty. In 2,040 shared ODIs Cricsheet agrees with every earlier choice
+and disagrees with 762 later choices. In the [2019 World Cup final](https://www.ecb.co.uk/matches/100381)
+New Zealand chose to bat. For 1144530 the earlier row says 1 and the later row says 2.
+
 ## Sister repositories
 
 Keep the historical archive for coverage. Use the Cricsheet records in
@@ -50,7 +56,7 @@ the match. Its current build has no toss field. Its older match file has
 the same pattern of decision conflicts as the later CSV in this repository.
 
 Run `make sources` with sibling checkouts at the paths in
-[the comparison script](../scripts/05_compare_sources.R). The local
+[the comparison script](../scripts/checks/compare_sources.R). The local
 player_value checkout is named `war`. Its raw Cricsheet files must be present.
 The T20I model build starts in 2021, so the comparison reads raw JSON.
 These counts describe local snapshots and can change as inputs are updated.
@@ -112,7 +118,7 @@ preserve `day_n_night` for provenance.
 The frozen [receipt file](raw/toss_records.rds) comes from the sibling
 `toss_records` repository at commit `da66bb2`. Its 1,334 records cover
 all 1,272 original omissions and 62 known comparison matches. To refresh
-from that checkout run `Rscript scripts/00_import_tosses.R ../toss_records`
+from that checkout run `Rscript scripts/sources/import_tosses.R ../toss_records`
 and inspect the changes before rebuilding. To read a receipt in R, use
 
 ```r
@@ -140,15 +146,15 @@ games and 595 precede 1850.
   missing winner and change field to bat.
 - [67452](https://www.cricketarchive.com/Archive/Scorecards/36/36625.html)
   records West Indies Women choosing to bat in Bangalore. The game was drawn.
-- The [Shield review](../docs/validation.md#sheffield-shield-scorecards)
+- The [Shield review](#sheffield-shield-scorecards)
   restores 78 explicitly documented choices. The original decision field
   changes for 34 of them because the original parser had assumed team two.
-- The [additional scorecard review](../docs/validation.md#additional-scorecards)
+- The [additional scorecard review](#additional-scorecards)
   restores 12 women’s ODIs, three first-class matches and a T20 warm-up.
 - All 23 [youth candidates](raw/toss_candidates.csv) say the batting side
   won and chose to bat. That pattern is compatible with a default. Keep
   these separate until independently confirmed.
-- One more has a [single archival report](../docs/validation.md).
+- One more has a [single archival report](#disputed-assignment).
   Two 2009 warm-ups have unconfirmed PCB batting-first claims and two
   1998 Denmark matches have only a secondary account.
   Another 1,137 have only the team 2 fallback and 11 lack even that.
@@ -178,10 +184,10 @@ No blanket century adjustment applies.
 
 ### Source refresh and checks
 
-`Rscript scripts/00_source_evidence.R` refreshes the date and toss evidence
+`Rscript scripts/sources/source_evidence.R` refreshes the date and toss evidence
 from Git history and the sibling repositories above. The PCB candidates are
 a manual review with a link per row. To refresh the county extract, run
-`python3 scripts/county_tosses.py /path/to/cch_json.zip` on the
+`python3 scripts/sources/county_tosses.py /path/to/cch_json.zip` on the
 [Cricsheet County Championship archive](https://cricsheet.org/downloads/cch_json.zip)
 (SHA-256 `bf97e9720c6ad84c2082131dec0fb8e9ec2408544e400e3b61227e5cb67b3e0a`).
 All 471 records join on ID, teams and date. Cricsheet marks 221 as
@@ -203,3 +209,170 @@ men's Tests and 2,566 men's ODIs. This avoids using a rating updated by
 the match itself, assuming month labels are accurate. The 72 ties have no
 underdog. All 86 differences of exactly 15 points count as close. We never
 require a mapped venue to compare ratings.
+
+## Historical audit
+
+The [submitted paper](../ms/fin_submission/cricket.pdf) selected 35,357
+games from 56,328. In order it excluded 18,243 other formats, 1,024 missing
+or zero choices, 426 no results, 1,272 missing toss winners, three abandoned
+games and three invalid winners. Toss winners had 13,871 wins and 13,233 losses.
+The other 8,253 records included 8,055 draws, 197 ties and one toss announcement
+(595129). The 638 net wins give 1.80 percentage points. Of those, 599 came
+from matches in which the toss winner fielded. This breakdown cannot identify
+the effect of choosing to field.
+
+Run `make models` on the saved team rows. The unadjusted estimate and the
+three estimates adding team, format and period controls round to 0.018,
+as in the [working table](../tabs/historical/reduced_form_table.tex).
+[Submitted Table 2](../tabs/fin_submission/reduced_form_table.tex) reports
+0.017 for the three adjusted columns. The saved sample gives 0.018010,
+0.017992 and 0.017996. Rounding cannot account for the difference.
+The source of the discrepancy remains unknown.
+
+The old previous-toss test used file order and counted both sides in
+6,613 games. The revised test orders by corrected date, excludes ambiguous
+predecessors and simulates the full sequence of tosses. The old underdog
+test counted 80 equal-rating pairs twice and required venue information.
+The revised test requires distinct positive ratings from the prior month.
+We cannot verify the release date of every rating.
+
+The original alternate analysis assigned both sides identical scores in
+32,768 matches, including 13,112 double wins. It did not supply the submitted
+regression sample. [The replication test](../tests/replication.R) checks both
+sides against the recorded winner across all 55,993 alternate scorecards.
+
+## External validation
+
+We matched 5,993 of the paper's 36,788 games (16.3%) to the
+[Cricsheet all-match archive](https://cricsheet.org/downloads/all_json.zip)
+downloaded December 19, 2026. Agreement is strongest evidence for the
+covered competitions. It tells us little about the oldest first-class
+records. Different websites can draw on the same underlying scorecards.
+
+We joined on scorecard number and checked both team names in either order.
+We removed the women's suffix for this comparison and mapped four New
+Zealand team nicknames and World-XI to their equivalents. The
+[script](../scripts/checks/validate_cricsheet.py) lists each mapping.
+We compared the outcome at the end of regulation, distinguishing draws
+from ties and ignoring tiebreakers. We compared the Duckworth–Lewis flag
+against the external outcome method, without inferring whether it rained.
+
+Both teams and all 5,993 match results agree, including 464 draws or ties.
+All target adjustment flags agree. No shared match has an uncontested
+choice flag. We used the same provider to identify County Championship
+awards during preparation, so the 250 retained games from that check
+are a repeat check. The other 5,743 matches extend beyond that county check.
+
+Two fixtures disagree on at least one field.
+
+- **1197594, Northern Districts versus Canterbury.** Cricsheet says
+  Canterbury chose to field. [New Zealand Cricket](https://archive.nzc.nz/Scorecards/1117/1117220.html)
+  and the current ESPN record say Northern Districts chose to bat.
+  Both versions put Northern Districts in first. Inferring the toss
+  from innings order cannot resolve the conflict. We retain the host
+  board's account. Reversing the toss would take the overall surplus
+  from 649 to 647 wins. The estimate would move from 1.764 to 1.759 percentage points.
+- **1157691, Belize versus Canada.** Cricsheet records September 19,
+  2018. The [ESPN record](https://www.espncricinfo.com/ci/engine/match/1157691.html)
+  still gives September 20. Both have Belize batting by choice and Canada
+  winning by ten wickets. We retain the ESPN date pending stronger evidence.
+  This does not establish which date is correct.
+
+Cricsheet labels 238 T20 and 17 first-class fixtures as games between
+national teams even though the paper's source labels them outside the
+Test, ODI and T20I categories. We now label that comparison by source
+format. It cannot separate all national teams from clubs.
+
+Coverage was 666 of 2,784 Tests, 775 of 17,877 other first-class matches,
+2,041 of 6,532 ODIs and 2,511 of 9,595 T20s. None of the original 1,272 blanks
+matched by ID or exact date and normalized team pair in the 23,646-game ZIP.
+A changed date or spelling can defeat the second check.
+
+### Reproduce the comparison
+
+From the project root with Python 3.11 or later and R 4.6.0, run
+
+```sh
+make restore
+make revised
+python3 scripts/checks/validate_cricsheet.py /path/to/all_json.zip
+```
+
+The download changes. The SHA-256 of the checked ZIP was
+`525475c3570c8b9905dbd215d6cc15bd51307ef0497b0af5e7fe5942c28c8ff2`.
+The comparison prints the digest and conflicting rows. It never writes
+to the paper's dataset or fetches live data during a manuscript build.
+
+### Sheffield Shield scorecards
+
+The 140 matched fixtures include 62 controls that agree on both winner and
+choice. The 78 recoveries add 20 toss-winner wins, 24 losses and 34 draws.
+Queensland played in 58. The digitized games may differ from those still missing.
+
+Two draws have conflicting dates. We use the archive's explicit toss
+and retain the ESPN date in each case. Matching the fixtures does not
+resolve which start date is correct.
+
+- Perth starts on [March 7, 1981 in ESPN](https://i.imgci.com/db/ARCHIVE/1980S/1980-81/AUS_LOCAL/SS/WA_QLD_SS_07-10MAR1981.html)
+  and [March 6 in ss1008](https://cricketarchive.com/Queensland/Scorecards/40/40992.html).
+  Both name McConnell and Weser as umpires and show Shipperd run out for
+  140 in Western Australia's 305 for eight declared. Queensland chose to field.
+- Brisbane starts on [December 17, 1981 in ESPN](https://i.imgci.com/db/ARCHIVE/1980S/1981-82/AUS_LOCAL/SS/QLD_SOA_SS_17-20DEC1981.html)
+  and [December 18 in ss1018](https://www.cricketarchive.com/Queensland/Scorecards/41/41868.html).
+  Both name Philippe and Taylor as umpires and show Wessels caught by
+  Wright off Winter for 23 in the first innings. Queensland chose to bat.
+
+### Additional scorecards
+
+A further 16 assignments add eight wins, seven losses and one draw for
+toss winners. Twelve are women's ODIs, including five of six fixtures at
+the [1999 European Championship](https://www.cricketarchive.com/CricketIreland/Events/Womens_European_Championship_1999.html).
+For example, [Denmark chose to field](https://www.cricketarchive.com/CricketIreland/Scorecards/68/68123.html)
+and lost by 42 runs. The four others are [Surrey](https://www.cricketarchive.com/Surrey/Scorecards/36/36932.html),
+[Nottinghamshire](https://www.cricketarchive.com/Nottinghamshire/Scorecards/33/33458.html),
+[Pakistan International Airlines](https://www.pcb.com.pk/quaideazam-trophy-200708/match/21770.html)
+and a [New Zealand warm-up](https://archive.nzc.nz/Scorecards/245/245724.html).
+The PCB reports the airline chose to field. The suspected batting-first
+default in the youth data cannot explain that entry.
+
+The [1998 youth tournament index](https://archive.nzc.nz/Events/MTN_Under-19s_World_Cup_1997-98.html)
+lists 50 matches in our comparison. Among 33 missing, 30 cards explicitly
+mark the toss unknown and three were inaccessible. Of 17 already recorded,
+13 readable cards agree on winner and choice. For instance, the
+[PCB](https://www.pcb.com.pk/mtn-under19s-world-cup-199798/match/7394.html)
+reports New Zealand chose to bat against Sri Lanka, while
+[NZC](https://archive.nzc.nz/Scorecards/65/65264.html) leaves it unknown.
+An unknown entry cannot establish that the PCB is wrong.
+
+We held two [Denmark matches](https://en.wikipedia.org/wiki/Netherlands_women%27s_cricket_team_against_Denmark_in_Germany_in_1998)
+pending scorecard confirmation and two PCB warm-ups that report the
+batting side chose to bat without corroboration. See the
+[receipt guide](#missing-winners) for the record-level
+decisions. In the historical search all 21 readable cards checked from
+the [Lord's index](https://cricketarchive.com/Archive/Grounds/11/596_f.html)
+marked the toss unknown. This does not establish what the original
+scorebooks contain.
+
+## Early innings choices
+
+[Missingness by era, format and team](../tabs/missing.md) shows that every match
+through 1821 lacks a winner of the toss in our extract. The
+[1774 laws](https://archive.acscricket.com/research/Laws_of_Cricket/1774.html)
+and [1809 code](https://archive.acscricket.com/research/Laws_of_Cricket/1809.html)
+gave a visiting side the choice of innings and specified a toss at a third
+venue. [Law 38 in 1829](https://archive.acscricket.com/research/Laws_of_Cricket/1829.html)
+specified a toss in all matches. These editions do not establish a single
+transition date or how any fixture was played. Check whether a toss occurred
+before assigning a winner. Do not infer one from venue or innings order.
+
+### Disputed assignment
+
+The live client returned no winner for 66889, 220410, 220492, 220507,
+322543, 329619, 535006 and 1145793. This was a targeted check, not a
+live rescrape of every game. For 220410 the
+[archived Lord's scorecard](https://i.imgci.com/db/ARCHIVE/1970S/1970/R-O-W_IN_ENG/R-O-W_ENG_17-22JUN1970.html)
+names England XI and shows it batting first. [CricketArchive](https://cricketarchive.com/Archive/Scorecards/30/30939.html)
+calls the toss unknown. We flag the archival lead for corroboration.
+Including it as an England toss loss would give 648 net wins over
+36,789 matches, or 1.76 points. Neither this choice nor the New Zealand
+disagreement drives the overall result.
