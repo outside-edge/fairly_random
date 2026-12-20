@@ -16,7 +16,7 @@ restored <- records$id[records$status == "restore"]
 stopifnot(!anyDuplicated(x$id), !anyNA(i), !anyNA(x$win_game), x$type_of_match == raw$type_of_match[i],
           x$win_game == raw$win_game[i], all(restored %in% included$id),
           x$missing == (is.na(raw$win_toss[i]) & !x$id %in% restored),
-          sum(x$missing) == 1223, sum(x$missing & x$win_game != 0) == 999)
+          sum(x$missing) == 1203, sum(x$missing & x$win_game != 0) == 988)
 
 profile <- function(data, groups, limit = Inf) {
   results <- lapply(groups, function(index) {
@@ -61,7 +61,7 @@ bounds <- function(start) {
              Decisive = d, Observed = 100 * mean(known), Low = limits[1], High = limits[2])
 }
 ranges <- do.call(rbind, lapply(c(min(x$year), min(included$year), 1901), bounds))
-stopifnot(ranges$Net == c(651, 651, 603), ranges$Decisive == c(999, 673, 336))
+stopifnot(ranges$Net == c(648, 648, 600), ranges$Decisive == c(988, 662, 325))
 writeLines(c(
   "# Where are the missing tosses?", "",
   "Each match is either retained or excluded solely for a missing winner. Other exclusions",

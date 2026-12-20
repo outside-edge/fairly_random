@@ -1,6 +1,6 @@
 # External checks on the toss data
 
-We matched 5,993 of the paper's 36,752 games (16.3%) to the
+We matched 5,993 of the paper's 36,772 games (16.3%) to the
 [Cricsheet all-match archive](https://cricsheet.org/downloads/all_json.zip)
 downloaded December 19, 2026. Agreement is strongest evidence for the
 covered competitions. It tells us little about the oldest first-class
@@ -19,7 +19,7 @@ against the external outcome method, without inferring whether it rained.
 | Paper format | Retained | Shared |
 |---|---:|---:|
 | Test | 2,784 | 666 |
-| Other first-class | 17,854 | 775 |
+| Other first-class | 17,874 | 775 |
 | ODI | 6,520 | 2,041 |
 | T20 | 9,594 | 2,511 |
 
@@ -37,7 +37,7 @@ Two fixtures disagree on at least one field.
   Both versions put Northern Districts in first. Inferring the toss
   from innings order cannot resolve the conflict. We retain the host
   board's account. Reversing the toss would take the overall surplus
-  from 651 to 649 wins. The estimate would move from 1.771 to 1.766 percentage points.
+  from 648 to 646 wins. The estimate would move from 1.762 to 1.757 percentage points.
 - **1157691, Belize versus Canada.** Cricsheet records September 19,
   2018. The [ESPN record](https://www.espncricinfo.com/ci/engine/match/1157691.html)
   still gives September 20. Both have Belize batting by choice and Canada
@@ -51,10 +51,10 @@ format. It cannot separate all national teams from clubs.
 
 ## Sheffield Shield scorecards
 
-The separate `toss_records` review matched 120 Sheffield Shield fixtures
-by both teams, start date and result. We checked the explicit toss and
+The separate `toss_records` review matched 140 Sheffield Shield fixtures
+by both teams and result. Start dates agree for 138. We checked the explicit toss and
 decision against innings order. All 62 comparison fixtures agreed with
-the original assignments and choices. The other 58 are new assignments
+the original assignments and choices. The other 78 are new assignments
 from the 1,272 originally missing. None of those 1,272 matched Cricsheet,
 so the Cricsheet overlap is unchanged.
 
@@ -65,10 +65,23 @@ New South Wales chose to field against South Australia on November 11.
 CricketArchive may require a subscription. The [receipt guide](../data/README.md#missing-winners)
 explains how to see the extracted evidence without live access.
 
-The recovered matches contribute 16 wins, 17 losses and 25 draws for toss
-winners. The estimate moves from 652 / 36,694 to 651 / 36,752. Queensland
-played in 51 of the 58 games. The search favored digitized competitions
+The recovered matches contribute 20 wins, 24 losses and 34 draws for toss
+winners. The estimate moves from 652 / 36,694 to 648 / 36,772. Queensland
+played in 58 of the 78 games. The search favored digitized competitions
 and does not establish how much the toss mattered in games still missing.
+
+Two draws have conflicting dates. We use the archive's explicit toss
+and retain the ESPN date in each case. Matching the fixtures does not
+resolve which start date is correct.
+
+- Perth starts on [March 7, 1981 in ESPN](https://i.imgci.com/db/ARCHIVE/1980S/1980-81/AUS_LOCAL/SS/WA_QLD_SS_07-10MAR1981.html)
+  and [March 6 in ss1008](https://cricketarchive.com/Queensland/Scorecards/40/40992.html).
+  Both name McConnell and Weser as umpires and show Shipperd run out for
+  140 in Western Australia's 305 for eight declared. Queensland chose to field.
+- Brisbane starts on [December 17, 1981 in ESPN](https://i.imgci.com/db/ARCHIVE/1980S/1981-82/AUS_LOCAL/SS/QLD_SOA_SS_17-20DEC1981.html)
+  and [December 18 in ss1018](https://www.cricketarchive.com/Queensland/Scorecards/41/41868.html).
+  Both name Philippe and Taylor as umpires and show Wessels caught by
+  Wright off Winter for 23 in the first innings. Queensland chose to bat.
 
 ## Early innings choices
 
@@ -124,8 +137,8 @@ live rescrape of every game. For 220410 the
 [archived Lord's scorecard](https://i.imgci.com/db/ARCHIVE/1970S/1970/R-O-W_IN_ENG/R-O-W_ENG_17-22JUN1970.html)
 names England XI and shows it batting first. [CricketArchive](https://cricketarchive.com/Archive/Scorecards/30/30939.html)
 calls the toss unknown. We flag the archival lead for corroboration.
-Including it as an England toss loss would give 650 net wins over
-36,752 matches, or 1.77 points. Neither this choice nor the New Zealand
+Including it as an England toss loss would give 647 net wins over
+36,773 matches, or 1.76 points. Neither this choice nor the New Zealand
 disagreement drives the overall result.
 
 ## Reproduce
