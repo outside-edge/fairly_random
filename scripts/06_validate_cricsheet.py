@@ -57,7 +57,7 @@ def validate(path):
     matches = {str(row["id"]): row for row in rows("matches")}
     missing = {str(row["id"]): row for row in rows("toss_review")}
     pairs = {
-        (m["date"], frozenset(map(team, [m["team1"], m["team2"]])))
+        (m["date_raw"], frozenset(map(team, [m["team1"], m["team2"]])))
         for m in missing.values()
     }
     with path.open("rb") as source:

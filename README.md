@@ -20,10 +20,10 @@ requires a fair toss and a sample whose inclusion preserves that comparison.
 
 ## Findings
 
-Toss winners won 14,536 of 36,693 matches and lost 13,884. Their advantage
-was **1.78 percentage points** (95% interval 0.88 to 2.68). The adjusted
+Toss winners won 14,552 of 36,751 matches and lost 13,901. Their advantage
+was **1.77 percentage points** (95% interval 0.87 to 2.67). The adjusted
 estimate was 1.73 points. Captains chose to field in matches accounting for
-639 of 652 net wins. Conditions may explain both the choice and the outcome.
+643 of 651 net wins. Conditions may explain both the choice and the outcome.
 
 We combine both evening labels before analysis. In ODIs and T20s the
 advantage was 3.40 points in day/night matches and −0.15 in day matches.
@@ -68,6 +68,13 @@ R packages, runs `make check`, and uploads the freshly compiled PDF from
 `ms/build/`. The workflow cannot commit changes. To update dependencies,
 edit `DESCRIPTION`, install the packages in the project library, run
 `renv::snapshot()`, and review the lockfile diff.
+
+## Scorecard evidence
+
+The [receipt guide](data/README.md#missing-winners) explains how to inspect
+each original assignment, its sources and the review decision. The analysis
+reads a frozen copy from the separate `toss_records` project. No sibling
+checkout or live website is required to compile the paper.
 
 ## Independent checks
 

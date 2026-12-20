@@ -37,35 +37,28 @@ reconcile_dates <- function(raw, later) {
   raw$date
 }
 
-reconcile_toss <- function(raw, later) {
-  evidence <- read.csv("data/raw/toss_evidence.csv", colClasses = c(choice = "character", html = "character"))
-  cards <- read.csv("data/raw/toss_candidates.csv")
-  idx <- match(evidence$id, raw$id)
-  log <- raw[idx, c("id", "date", "type_of_match", "team1", "team2", "bat_or_bowl", "url")]
-  stopifnot(!anyDuplicated(evidence$id), setequal(evidence$id, raw$id[sample_flow(raw) == "missing toss"]),
-            is.na(raw$win_toss[idx]), is.na(evidence$toss_up) | evidence$toss_up == raw$team2_id[idx],
-            is.na(evidence$choice) | evidence$choice == "", is.na(evidence$html) | evidence$html == "",
-            identical(evidence$later, later$win_toss[match(log$url, later$url)]))
-  log$legacy_team2_default <- !is.na(evidence$toss_up)
-  log$html_toss_blank <- !is.na(evidence$html)
-  log$action <- ifelse(log$legacy_team2_default, "exclude: fallback team 2", "exclude: no winner observed")
-  log$source <- cards$source[match(log$id, cards$id)]
-  log$action[!is.na(log$source)] <- "exclude: possible batting-first default"
-  log$action[log$id == 220410] <- "exclude: single archival report, modern record blank"
-  log$source[log$id == 220410] <- paste0(
-    "https://i.imgci.com/db/ARCHIVE/1970S/1970/R-O-W_IN_ENG/", "R-O-W_ENG_17-22JUN1970.html"
-  )
-  # PCB scorecard 7326 and the later ESPN export agree about the winner.
-  confirmed <- which(log$id == 67505)
-  row <- idx[confirmed]
-  stopifnot(length(row) == 1, raw$team1[row] == "Sri Lanka Women", raw$team2[row] == "Pakistan Women",
-            raw$date[row] == "1998-04-17", evidence$later[confirmed] == raw$team1_id[row])
-  log$source[confirmed] <- "https://www.pcb.com.pk/match_detail.php?match_id=7326"
-  log$action[confirmed] <- "restore: Sri Lanka Women chose to bat"
-  raw$win_toss[row] <- raw$team1_id[row]
-  raw$bat_or_bowl[row] <- 1L
-  log$verified_winner <- raw$win_toss[idx]
-  saveRDS(log, "data/derived/toss_review.rds")
+reconcile_toss <- function(raw) {
+  log <- readRDS("data/raw/toss_records.rds")
+  i <- match(log$id, raw$id)
+  control <- log$status == "control"
+  restore <- log$status == "restore"
+  resolved <- control | restore
+  stopifnot(!anyNA(i), !anyDuplicated(log$id), log$url == raw$url[i],
+            log$team1 == raw$team1[i], log$team2 == raw$team2[i],
+            log$date_raw == raw$date[i], log$result == raw$outcome[i],
+            log$status %in% c("control", "restore", "hold", "missing"),
+            setequal(log$id[!control], raw$id[sample_flow(raw) == "missing toss"]),
+            is.na(raw$win_toss[i[!control]]), !is.na(log$winner) == resolved,
+            !is.na(log$choice) == resolved, log$choice[resolved] %in% c("bat", "field"),
+            log$winner[resolved] == log$team1[resolved] | log$winner[resolved] == log$team2[resolved],
+            grepl("^https://", log$source), nzchar(log$receipt))
+  log$verified_winner <- ifelse(log$winner == log$team1, raw$team1_id[i], raw$team2_id[i])
+  choice <- match(log$choice, c("bat", "field"))
+  stopifnot(raw$win_toss[i[control]] == log$verified_winner[control],
+            raw$bat_or_bowl[i[control]] == choice[control])
+  raw$win_toss[i[restore]] <- log$verified_winner[restore]
+  raw$bat_or_bowl[i[restore]] <- choice[restore]
+  saveRDS(log[!control, ], "data/derived/toss_review.rds")
   raw
 }
 

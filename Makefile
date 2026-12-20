@@ -33,7 +33,7 @@ ci-docker:
 
 .PHONY: lint benchmark
 lint:
-	$(RSCRIPT) -e 'files <- c(Sys.glob("R/*.R"), Sys.glob("scripts/*revised.R"), "scripts/00_source_evidence.R", "scripts/01_recode.R", Sys.glob("scripts/*audit*.R"), "scripts/03_check_cricsheet.R", "scripts/05_compare_sources.R", Sys.glob("tests/*.R")); issues <- do.call(c, lapply(files, lintr::lint)); print(issues); stopifnot(!length(issues))'
+	$(RSCRIPT) -e 'files <- c(Sys.glob("R/*.R"), Sys.glob("scripts/*revised.R"), "scripts/00_import_tosses.R", "scripts/00_source_evidence.R", "scripts/01_recode.R", Sys.glob("scripts/*audit*.R"), "scripts/03_check_cricsheet.R", "scripts/05_compare_sources.R", Sys.glob("tests/*.R")); issues <- do.call(c, lapply(files, lintr::lint)); print(issues); stopifnot(!length(issues))'
 
 benchmark:
 	$(RSCRIPT) scripts/03_check_cricsheet.R "$(ODIS)"

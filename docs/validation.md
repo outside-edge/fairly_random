@@ -1,6 +1,6 @@
 # External checks on the toss data
 
-We matched 5,993 of the paper's 36,693 games (16.3%) to the
+We matched 5,993 of the paper's 36,751 games (16.3%) to the
 [Cricsheet all-match archive](https://cricsheet.org/downloads/all_json.zip)
 downloaded December 19, 2026. Agreement is strongest evidence for the
 covered competitions. It tells us little about the oldest first-class
@@ -19,7 +19,7 @@ against the external outcome method, without inferring whether it rained.
 | Paper format | Retained | Shared |
 |---|---:|---:|
 | Test | 2,783 | 666 |
-| Other first-class | 17,796 | 775 |
+| Other first-class | 17,854 | 775 |
 | ODI | 6,520 | 2,041 |
 | T20 | 9,594 | 2,511 |
 
@@ -37,7 +37,7 @@ Two fixtures disagree on at least one field.
   Both versions put Northern Districts in first. Inferring the toss
   from innings order cannot resolve the conflict. We retain the host
   board's account. Reversing the toss would take the overall surplus
-  from 652 to 650 wins. The estimate would move from 1.777 to 1.771 percentage points.
+  from 651 to 649 wins. The estimate would move from 1.771 to 1.766 percentage points.
 - **1157691, Belize versus Canada.** Cricsheet records September 19,
   2018. The [ESPN record](https://www.espncricinfo.com/ci/engine/match/1157691.html)
   still gives September 20. Both have Belize batting by choice and Canada
@@ -48,6 +48,27 @@ Cricsheet labels 238 T20 and 17 first-class fixtures as games between
 national teams even though the paper's source labels them outside the
 Test, ODI and T20I categories. We now label that comparison by source
 format. It cannot separate all national teams from clubs.
+
+## Sheffield Shield scorecards
+
+The separate `toss_records` review matched 120 Sheffield Shield fixtures
+by both teams, start date and result. We checked the explicit toss and
+decision against innings order. All 62 comparison fixtures agreed with
+the original assignments and choices. The other 58 are new assignments
+from the 1,272 originally missing. None of those 1,272 matched Cricsheet,
+so the Cricsheet overlap is unchanged.
+
+For example, [ss910](https://www.cricketarchive.com/Queensland/Scorecards/37/37588.html)
+names Queensland as choosing to bat against Victoria on November 4, 1977.
+In [ss912](https://cricketarchive.com/Archive/Scorecards/37/37605.html),
+New South Wales chose to field against South Australia on November 11.
+CricketArchive may require a subscription. The [receipt guide](../data/README.md#missing-winners)
+explains how to see the extracted evidence without live access.
+
+The recovered matches contribute 16 wins, 17 losses and 25 draws for toss
+winners. The estimate moves from 652 / 36,693 to 651 / 36,751. Queensland
+played in 51 of the 58 games. The search favored digitized competitions
+and does not establish how much the toss mattered in games still missing.
 
 ## Scorecards checked directly
 
@@ -86,8 +107,8 @@ live rescrape of every game. For 220410 the
 [archived Lord's scorecard](https://i.imgci.com/db/ARCHIVE/1970S/1970/R-O-W_IN_ENG/R-O-W_ENG_17-22JUN1970.html)
 names England XI and shows it batting first. [CricketArchive](https://cricketarchive.com/Archive/Scorecards/30/30939.html)
 calls the toss unknown. We flag the archival lead for corroboration.
-Including it as an England toss loss would give 651 net wins over
-36,694 matches, or 1.77 points. Neither this choice nor the New Zealand
+Including it as an England toss loss would give 650 net wins over
+36,752 matches, or 1.77 points. Neither this choice nor the New Zealand
 disagreement drives the overall result.
 
 ## Reproduce

@@ -101,13 +101,30 @@ choice filter is unnecessary. Every eligible match has a known choice.
 
 Starting from 35,357 matches we remove 595129, whose result only says
 Mpumalanga Under-15s won the toss and elected to field. We add 1,336
-matches labeled women's T20 missed by the old label filter and restore 67505.
-This gives 36,693. The common sample of 35,356 has
-a 1.80 point advantage, compared with 1.78 overall. We retain explicit youth
+matches labeled women's T20 missed by the old label filter and restore 67505
+plus 58 Sheffield Shield games. This gives 36,751. The common sample of 35,356 has
+a 1.80 point advantage, compared with 1.77 overall. We retain explicit youth
 matches. We pool `night match` with `day/night match` in `lighting` and
 preserve `day_n_night` for provenance.
 
 ### Missing winners
+
+The frozen [receipt file](raw/toss_records.rds) comes from the sibling
+`toss_records` repository at commit `b76c935`. Its 1,334 records cover
+all 1,272 original omissions and 62 known comparison matches. To refresh
+from that checkout run `Rscript scripts/00_import_tosses.R ../toss_records`
+and inspect the changes before rebuilding. To read a receipt in R, use
+
+```r
+cards <- readRDS("data/raw/toss_records.rds")
+jsonlite::prettify(cards$receipt[cards$id == 357251])
+```
+
+Each receipt preserves the review date, a link to the source, the original
+row fields, any candidate evidence and the reason for the disposition.
+The paper joins by scorecard number and verifies the URL, teams, original
+date and result before applying the separately reviewed date corrections.
+Only records marked `restore` supply new assignments.
 
 The review in `data/derived/toss_review.rds` covers each original omission by
 scorecard. The [collection notebook](data_process.ipynb) saved the raw
@@ -121,14 +138,17 @@ games and 595 precede 1850.
 - [67505](https://www.pcb.com.pk/match_detail.php?match_id=7326) has a
   later winner ID and a PCB scorecard naming Sri Lanka Women. Replace the
   missing winner and change field to bat.
+- The [Shield review](../docs/validation.md#sheffield-shield-scorecards)
+  restores 58 explicitly documented choices. The original decision field
+  changes for 23 of them because the original parser had assumed team two.
 - All 23 [youth candidates](raw/toss_candidates.csv) say the batting side
   won and chose to bat. That pattern is compatible with a default. Keep
   these separate until independently confirmed.
 - One more has a [single archival report](../docs/validation.md).
-  Another 1,236 have only the team 2 fallback and 11 lack even that.
-  All 1,271 unresolved cases remain excluded. One additional missing
+  Another 1,178 have only the team 2 fallback and 11 lack even that.
+  All 1,213 unresolved cases remain excluded. One additional missing
   winner formerly failed the choice filter and 10 came from women's T20s.
-  This explains the revised 1,282.
+  This explains the revised 1,224.
 
 ### Dates
 

@@ -3,8 +3,8 @@
 This audit describes the [archived draft](../ms/fin_submission/cricket.tex).
 The [working draft](../ms/cricket_paper.pdf) uses the
 [revised sample](../data/README.md#revised-sample). The historical estimate
-is 1.80 percentage points (0.89 to 2.72). The revised estimate is 1.78
-(0.88 to 2.68).
+is 1.80 percentage points (0.89 to 2.72). The revised estimate is 1.77
+(0.87 to 2.67).
 
 ## 1. Which matches count as day/night?
 
