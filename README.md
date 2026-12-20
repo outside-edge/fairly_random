@@ -2,7 +2,7 @@
 
 Apoorva Lal, Derek Willis, Gaurav Sood, and Avidit Acharya
 
-[Working draft](ms/cricket_paper.pdf) · [Analysis audit](docs/audit.md) · [Data](data/README.md)
+[Working draft](ms/cricket_paper.pdf) · [Analysis audit](docs/audit.md) · [Missing tosses](docs/missing.md) · [Data](data/README.md)
 
 ## Question and motivation
 
@@ -20,7 +20,7 @@ requires a fair toss and a sample whose inclusion preserves that comparison.
 
 ## Findings
 
-Toss winners won 14,552 of 36,751 matches and lost 13,901. Their advantage
+Toss winners won 14,552 of 36,752 matches and lost 13,901. Their advantage
 was **1.77 percentage points** (95% interval 0.87 to 2.67). The adjusted
 estimate was 1.73 points. Captains chose to field in matches accounting for
 643 of 651 net wins. Conditions may explain both the choice and the outcome.

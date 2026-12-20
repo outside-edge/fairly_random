@@ -11,6 +11,7 @@ rows <- lapply(records, function(record) {
   data.frame(id = record$id, team1 = record$team1, team2 = record$team2, date_raw = record$date_raw,
              result = old$result, url = old$scorecard, status = record$status, reason = record$reason,
              winner = value(record$winner), choice = value(record$choice), source = record$source,
+             shield = !is.null(record$evidence$ss),
              receipt = jsonlite::toJSON(record, auto_unbox = TRUE, null = "null") |> as.character())
 })
 review <- do.call(rbind, rows)

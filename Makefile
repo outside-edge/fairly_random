@@ -45,6 +45,7 @@ replication:
 
 .PHONY: paper sources
 exhibits: revised
+	$(RSCRIPT) scripts/04_missing_audit.R
 	$(RSCRIPT) scripts/03_paper_revised.R
 	$(RSCRIPT) tests/exhibits.R
 

@@ -1,6 +1,6 @@
 # External checks on the toss data
 
-We matched 5,993 of the paper's 36,751 games (16.3%) to the
+We matched 5,993 of the paper's 36,752 games (16.3%) to the
 [Cricsheet all-match archive](https://cricsheet.org/downloads/all_json.zip)
 downloaded December 19, 2026. Agreement is strongest evidence for the
 covered competitions. It tells us little about the oldest first-class
@@ -18,7 +18,7 @@ against the external outcome method, without inferring whether it rained.
 
 | Paper format | Retained | Shared |
 |---|---:|---:|
-| Test | 2,783 | 666 |
+| Test | 2,784 | 666 |
 | Other first-class | 17,854 | 775 |
 | ODI | 6,520 | 2,041 |
 | T20 | 9,594 | 2,511 |
@@ -66,11 +66,28 @@ CricketArchive may require a subscription. The [receipt guide](../data/README.md
 explains how to see the extracted evidence without live access.
 
 The recovered matches contribute 16 wins, 17 losses and 25 draws for toss
-winners. The estimate moves from 652 / 36,693 to 651 / 36,751. Queensland
+winners. The estimate moves from 652 / 36,694 to 651 / 36,752. Queensland
 played in 51 of the 58 games. The search favored digitized competitions
 and does not establish how much the toss mattered in games still missing.
 
+## Early innings choices
+
+[Missingness by era, format and team](missing.md) shows that every match
+through 1821 lacks a winner of the toss in our extract. The
+[1774 laws](https://archive.acscricket.com/research/Laws_of_Cricket/1774.html)
+and [1809 code](https://archive.acscricket.com/research/Laws_of_Cricket/1809.html)
+gave a visiting side the choice of innings and specified a toss at a third
+venue. [Law 38 in 1829](https://archive.acscricket.com/research/Laws_of_Cricket/1829.html)
+specified a toss in all matches. These editions do not establish a single
+transition date or how any fixture was played. Check whether a toss occurred
+before assigning a winner. Do not infer one from venue or innings order.
+
 ## Scorecards checked directly
+
+For the 1976 women's Tests in India, [CricketArchive wt52](https://www.cricketarchive.com/Archive/Scorecards/36/36625.html)
+reports West Indies Women chose to bat in Bangalore. The [older ESPN card](https://i.imgci.com/db/ARCHIVE/1970S/1976-77/OTHERS%2BICC/WI-WOMEN_IN_IND/WI-WOMEN_IND-WOMEN_WT1_31OCT-02NOV1976.html)
+leaves the toss unknown. The first innings agrees. This draw increases the
+denominator by one and leaves net wins unchanged.
 
 For the 2019 World Cup semifinals, the ICC reports confirm
 [New Zealand chose to bat against India](https://www.icc-cricket.com/tournaments/cricketworldcup/news/rain-stalls-new-zealand-momentum-in-manchester)

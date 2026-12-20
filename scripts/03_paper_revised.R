@@ -45,7 +45,8 @@ missing <- excluded$status == "missing toss"
 decisive <- sum(missing & excluded$win_game != 0)
 bounds <- 100 * (net[["All"]] + c(-1, 1) * decisive) / (nrow(x) + sum(missing))
 limited <- x$format %in% c("ODI", "T20")
-shield <- x$archive == "missing toss" & x$id != 67505
+toss <- readRDS("data/derived/toss_review.rds")
+shield <- x$id %in% toss$id[toss$shield & toss$status == "restore"]
 values <- c(values, ShieldCount = count(sum(shield)), PriorGap = decimal(100 * mean(x$margin[!shield])),
             QueenslandCount = count(sum(shield & (x$team1 == "Queensland" | x$team2 == "Queensland"))),
             RawCount = count(nrow(x) + nrow(excluded)), OtherFormat = n_excluded("other format"),
