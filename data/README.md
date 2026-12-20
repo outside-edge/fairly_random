@@ -101,8 +101,8 @@ choice filter is unnecessary. Every eligible match has a known choice.
 
 Starting from 35,357 matches we remove 595129, whose result only says
 Mpumalanga Under-15s won the toss and elected to field. We add 1,336
-matches labeled women's T20 missed by the old label filter and restore 67505
-and 67452 plus 78 Sheffield Shield games. This gives 36,772. The common sample of 35,356 has
+matches labeled women's T20 missed by the old label filter and restore 96
+assignments, including 78 Sheffield Shield games. This gives 36,788. The common sample of 35,356 has
 a 1.80 point advantage, compared with 1.76 overall. We retain explicit youth
 matches. We pool `night match` with `day/night match` in `lighting` and
 preserve `day_n_night` for provenance.
@@ -110,7 +110,7 @@ preserve `day_n_night` for provenance.
 ### Missing winners
 
 The frozen [receipt file](raw/toss_records.rds) comes from the sibling
-`toss_records` repository at commit `fa0d4c8`. Its 1,334 records cover
+`toss_records` repository at commit `da66bb2`. Its 1,334 records cover
 all 1,272 original omissions and 62 known comparison matches. To refresh
 from that checkout run `Rscript scripts/00_import_tosses.R ../toss_records`
 and inspect the changes before rebuilding. To read a receipt in R, use
@@ -143,14 +143,18 @@ games and 595 precede 1850.
 - The [Shield review](../docs/validation.md#sheffield-shield-scorecards)
   restores 78 explicitly documented choices. The original decision field
   changes for 34 of them because the original parser had assumed team two.
+- The [additional scorecard review](../docs/validation.md#additional-scorecards)
+  restores 12 women’s ODIs, three first-class matches and a T20 warm-up.
 - All 23 [youth candidates](raw/toss_candidates.csv) say the batting side
   won and chose to bat. That pattern is compatible with a default. Keep
   these separate until independently confirmed.
 - One more has a [single archival report](../docs/validation.md).
-  Another 1,157 have only the team 2 fallback and 11 lack even that.
-  All 1,192 unresolved cases remain excluded. One additional missing
+  Two 2009 warm-ups have unconfirmed PCB batting-first claims and two
+  1998 Denmark matches have only a secondary account.
+  Another 1,137 have only the team 2 fallback and 11 lack even that.
+  All 1,176 unresolved cases remain excluded. One additional missing
   winner formerly failed the choice filter and 10 came from women's T20s.
-  This explains the revised 1,203.
+  This explains the revised 1,187.
 
 ### Dates
 

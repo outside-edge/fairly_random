@@ -14,16 +14,16 @@ x <- readRDS("data/derived/matches.rds")
 excluded <- readRDS("data/derived/exclusions.rds")
 dates <- readRDS("data/derived/date_review.rds")
 toss <- readRDS("data/derived/toss_review.rds")
-stopifnot(nrow(x) == 36772, !anyDuplicated(c(x$id, excluded$id)), nrow(x) + nrow(excluded) == 56328,
+stopifnot(nrow(x) == 36788, !anyDuplicated(c(x$id, excluded$id)), nrow(x) + nrow(excluded) == 56328,
           sum(excluded$status == "uncontested") == 221, excluded$status[excluded$id == 595129] == "unknown outcome",
           nrow(dates) == 514, sum(dates$august_2020 != dates$august_2021) == 206,
           x$date[match(356498, x$id)] == "1920-12-24", x$date[match(67017, x$id)] == "1986-06-28",
-          nrow(toss) == 1272, sum(is.na(toss$verified_winner)) == 1192, x$win_toss[match(67505, x$id)] == 3672,
+          nrow(toss) == 1272, sum(is.na(toss$verified_winner)) == 1176, x$win_toss[match(67505, x$id)] == 3672,
           x$win_toss[match(67452, x$id)] == 3867, x$bat[match(67452, x$id)], x$margin[match(67452, x$id)] == 0,
-          x$bat[match(67505, x$id)], sum(x$margin) == 648, sum(x$margin[!x$bat]) == 644,
+          x$bat[match(67505, x$id)], sum(x$margin) == 649, sum(x$margin[!x$bat]) == 644,
           sum(x$gap == 0, na.rm = TRUE) == 72, sum(x$gap == 15, na.rm = TRUE) == 86)
 b <- readRDS("data/derived/results.rds")$balance
-stopifnot(b$n == c(32633, 19739, 3463, 4843), b$wins == c(16420, 9893, 1721, 2475),
+stopifnot(b$n == c(32644, 19751, 3463, 4850), b$wins == c(16428, 9897, 1721, 2479),
           b$holm >= b$p, sum(x$gap > 0, na.rm = TRUE) == b["underdog", "n"])
 cat("Revised sample and balance checks passed.\n")
 
@@ -42,8 +42,12 @@ stopifnot(nrow(shield) == 78, sum(shield$margin == 1) == 20, sum(shield$margin =
           x$date[match(357349, x$id)] == "1981-03-07", x$date[match(357359, x$id)] == "1981-12-17",
           x$win_toss[match(357251, x$id)] == 510, x$bat[match(357251, x$id)],
           x$win_toss[match(357253, x$id)] == 438, !x$bat[match(357253, x$id)])
+restored <- x[x$id %in% toss$id[toss$status == "restore"], ]
+stopifnot(nrow(restored) == 96, sum(restored$type_of_match == "Women's ODI") == 12,
+          x$win_toss[match(313854, x$id)] == 3061, !x$bat[match(313854, x$id)],
+          !any(x$id %in% c(406869, 406629, 67156, 67157)))
 for (bat in c(FALSE, TRUE)) {
   before <- net[if (bat) "bat" else "field"]
-  added <- sum((won - lost)[new_t20$bat == bat]) + sum(shield$margin[shield$bat == bat])
-  stopifnot(before + added + as.integer(bat) == sum(x$margin[x$bat == bat]))
+  added <- sum((won - lost)[new_t20$bat == bat]) + sum(restored$margin[restored$bat == bat])
+  stopifnot(before + added == sum(x$margin[x$bat == bat]))
 }

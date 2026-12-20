@@ -20,14 +20,14 @@ requires a fair toss and a sample whose inclusion preserves that comparison.
 
 ## Findings
 
-Toss winners won 14,556 of 36,772 matches and lost 13,908. Their advantage
-was **1.76 percentage points** (95% interval 0.86 to 2.66). The adjusted
+Toss winners won 14,564 of 36,788 matches and lost 13,915. Their advantage
+was **1.76 percentage points** (95% interval 0.87 to 2.66). The adjusted
 estimate was 1.72 points. Captains chose to field in matches accounting for
-644 of 648 net wins. Conditions may explain both the choice and the outcome.
+644 of 649 net wins. Conditions may explain both the choice and the outcome.
 
 We combine both evening labels before analysis. In ODIs and T20s the
-advantage was 3.40 points in day/night matches and −0.15 in day matches.
-The difference was 3.56 points (−0.11 to 7.22).
+advantage was 3.43 points in day/night matches and −0.15 in day matches.
+The difference was 3.58 points (−0.08 to 7.25).
 
 ## Reproduce the paper and audit
 

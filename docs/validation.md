@@ -1,6 +1,6 @@
 # External checks on the toss data
 
-We matched 5,993 of the paper's 36,772 games (16.3%) to the
+We matched 5,993 of the paper's 36,788 games (16.3%) to the
 [Cricsheet all-match archive](https://cricsheet.org/downloads/all_json.zip)
 downloaded December 19, 2026. Agreement is strongest evidence for the
 covered competitions. It tells us little about the oldest first-class
@@ -19,9 +19,9 @@ against the external outcome method, without inferring whether it rained.
 | Paper format | Retained | Shared |
 |---|---:|---:|
 | Test | 2,784 | 666 |
-| Other first-class | 17,874 | 775 |
-| ODI | 6,520 | 2,041 |
-| T20 | 9,594 | 2,511 |
+| Other first-class | 17,877 | 775 |
+| ODI | 6,532 | 2,041 |
+| T20 | 9,595 | 2,511 |
 
 Both teams and all 5,993 match results agree, including 464 draws or ties.
 All target adjustment flags agree. No shared match has an uncontested
@@ -37,7 +37,7 @@ Two fixtures disagree on at least one field.
   Both versions put Northern Districts in first. Inferring the toss
   from innings order cannot resolve the conflict. We retain the host
   board's account. Reversing the toss would take the overall surplus
-  from 648 to 646 wins. The estimate would move from 1.762 to 1.757 percentage points.
+  from 649 to 647 wins. The estimate would move from 1.764 to 1.759 percentage points.
 - **1157691, Belize versus Canada.** Cricsheet records September 19,
   2018. The [ESPN record](https://www.espncricinfo.com/ci/engine/match/1157691.html)
   still gives September 20. Both have Belize batting by choice and Canada
@@ -66,7 +66,7 @@ CricketArchive may require a subscription. The [receipt guide](../data/README.md
 explains how to see the extracted evidence without live access.
 
 The recovered matches contribute 20 wins, 24 losses and 34 draws for toss
-winners. The estimate moves from 652 / 36,694 to 648 / 36,772. Queensland
+winners. The estimate moves from 653 / 36,710 to 649 / 36,788. Queensland
 played in 58 of the 78 games. The search favored digitized competitions
 and does not establish how much the toss mattered in games still missing.
 
@@ -82,6 +82,37 @@ resolve which start date is correct.
   and [December 18 in ss1018](https://www.cricketarchive.com/Queensland/Scorecards/41/41868.html).
   Both name Philippe and Taylor as umpires and show Wessels caught by
   Wright off Winter for 23 in the first innings. Queensland chose to bat.
+
+## Additional scorecards
+
+A further 16 assignments add eight wins, seven losses and one draw for
+toss winners. Twelve are women's ODIs, including five of six fixtures at
+the [1999 European Championship](https://www.cricketarchive.com/CricketIreland/Events/Womens_European_Championship_1999.html).
+For example, [Denmark chose to field](https://www.cricketarchive.com/CricketIreland/Scorecards/68/68123.html)
+and lost by 42 runs. The four others are [Surrey](https://www.cricketarchive.com/Surrey/Scorecards/36/36932.html),
+[Nottinghamshire](https://www.cricketarchive.com/Nottinghamshire/Scorecards/33/33458.html),
+[Pakistan International Airlines](https://www.pcb.com.pk/quaideazam-trophy-200708/match/21770.html)
+and a [New Zealand warm-up](https://archive.nzc.nz/Scorecards/245/245724.html).
+The PCB reports the airline chose to field. The suspected batting-first
+default in the youth data cannot explain that entry.
+
+The [1998 youth tournament index](https://archive.nzc.nz/Events/MTN_Under-19s_World_Cup_1997-98.html)
+lists 50 matches in our comparison. Among 33 missing, 30 cards explicitly
+mark the toss unknown and three were inaccessible. Of 17 already recorded,
+13 readable cards agree on winner and choice. For instance, the
+[PCB](https://www.pcb.com.pk/mtn-under19s-world-cup-199798/match/7394.html)
+reports New Zealand chose to bat against Sri Lanka, while
+[NZC](https://archive.nzc.nz/Scorecards/65/65264.html) leaves it unknown.
+An unknown entry cannot establish that the PCB is wrong.
+
+We held two [Denmark matches](https://en.wikipedia.org/wiki/Netherlands_women%27s_cricket_team_against_Denmark_in_Germany_in_1998)
+pending scorecard confirmation and two PCB warm-ups that report the
+batting side chose to bat without corroboration. See the
+[receipt guide](../data/README.md#missing-winners) for the record-level
+decisions. In the historical search all 21 readable cards checked from
+the [Lord's index](https://cricketarchive.com/Archive/Grounds/11/596_f.html)
+marked the toss unknown. This does not establish what the original
+scorebooks contain.
 
 ## Early innings choices
 
@@ -137,8 +168,8 @@ live rescrape of every game. For 220410 the
 [archived Lord's scorecard](https://i.imgci.com/db/ARCHIVE/1970S/1970/R-O-W_IN_ENG/R-O-W_ENG_17-22JUN1970.html)
 names England XI and shows it batting first. [CricketArchive](https://cricketarchive.com/Archive/Scorecards/30/30939.html)
 calls the toss unknown. We flag the archival lead for corroboration.
-Including it as an England toss loss would give 647 net wins over
-36,773 matches, or 1.76 points. Neither this choice nor the New Zealand
+Including it as an England toss loss would give 648 net wins over
+36,789 matches, or 1.76 points. Neither this choice nor the New Zealand
 disagreement drives the overall result.
 
 ## Reproduce

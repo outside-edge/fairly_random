@@ -47,7 +47,10 @@ bounds <- 100 * (net[["All"]] + c(-1, 1) * decisive) / (nrow(x) + sum(missing))
 limited <- x$format %in% c("ODI", "T20")
 toss <- readRDS("data/derived/toss_review.rds")
 shield <- x$id %in% toss$id[toss$shield & toss$status == "restore"]
-values <- c(values, ShieldCount = count(sum(shield)), PriorGap = decimal(100 * mean(x$margin[!shield])),
+recovered <- x$id %in% toss$id[toss$status == "restore"]
+values <- c(values, RecoveredCount = count(sum(recovered)),
+            WomenODICount = count(sum(recovered & x$type_of_match == "Women's ODI")),
+            ShieldCount = count(sum(shield)), PriorGap = decimal(100 * mean(x$margin[!shield])),
             QueenslandCount = count(sum(shield & (x$team1 == "Queensland" | x$team2 == "Queensland"))),
             RawCount = count(nrow(x) + nrow(excluded)), OtherFormat = n_excluded("other format"),
             Awarded = n_excluded("uncontested"), NoPlay = n_excluded("no result or no play"),

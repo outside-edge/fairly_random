@@ -6,9 +6,9 @@ for (name in c("Bat", "Field")) {
             a[name, "losses"] == sum(matches$win_game != 0 & matches$win_game != matches$win_toss))
 }
 lines <- readLines("tabs/outcomes.tex")
-stopifnot(any(grepl("All matches & 36,772 & 14,556 & 13,908", lines, fixed = TRUE)),
-          any(grepl("Chose to field & 16,031 & 6,604 & 5,960", lines, fixed = TRUE)),
-          any(grepl("Chose to bat & 20,741 & 7,952 & 7,948", lines, fixed = TRUE)),
-          any(grepl("9,893 & 19,739", readLines("tabs/balance.tex"), fixed = TRUE)),
+stopifnot(any(grepl("All matches & 36,788 & 14,564 & 13,915", lines, fixed = TRUE)),
+          any(grepl("Chose to field & 16,039 & 6,608 & 5,964", lines, fixed = TRUE)),
+          any(grepl("Chose to bat & 20,749 & 7,956 & 7,951", lines, fixed = TRUE)),
+          any(grepl("9,897 & 19,751", readLines("tabs/balance.tex"), fixed = TRUE)),
           any(grepl("March & 28 & 8 & 4", readLines("tabs/groups.tex"), fixed = TRUE)),
           file.size(c("figs/contrasts.pdf", "figs/contrasts.png")) > 0)
