@@ -1,10 +1,8 @@
 source("R/missing.R")
 source("R/recode.R")
 included <- readRDS("data/derived/matches.rds")
-missing <- subset(
-  readRDS("data/derived/exclusions.rds"),
-  status == "missing toss"
-)
+excluded <- readRDS("data/derived/exclusions.rds")
+missing <- subset(excluded, status == "missing toss")
 raw <- read.csv("data/raw/matches.csv.gz")
 records <- readRDS("data/raw/toss_records.rds")
 x <- missing_sample(included, missing, raw, records)
@@ -21,3 +19,5 @@ ranges <- do.call(
 stopifnot(ranges$Net == c(649, 649, 601), ranges$Decisive == c(973, 647, 310))
 dir.create("tabs", showWarnings = FALSE)
 writeLines(missing_report(x, ranges), "tabs/missing.md")
+history <- assignment_history(included, excluded)
+write.csv(history, "tabs/assignment_history.csv", row.names = FALSE)

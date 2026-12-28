@@ -12,6 +12,13 @@ print(models)
 saveRDS(models, "data/derived/adjusted.rds")
 toss <- readRDS("data/derived/toss_review.rds")
 values <- paper_values(x, excluded, dates, toss, results, models)
+history <- read.csv("tabs/assignment_history.csv")
+stopifnot(history$Retained[1] == nrow(x), history$Net[1] == sum(x$margin))
+values <- c(
+  values,
+  WithInvalidLow = decimal(history$Low[1]),
+  WithInvalidHigh = decimal(history$High[1])
+)
 writeLines(
   sprintf("\\newcommand{\\%s}{%s}", names(values), values),
   "tabs/results.tex"

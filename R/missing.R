@@ -42,6 +42,25 @@ missing_bounds <- function(start, included, x) {
   )
 }
 
+assignment_history <- function(included, excluded) {
+  unknown <- excluded[excluded$status %in% c("missing toss", "invalid toss"), ]
+  unknown$year <- as.integer(substr(unknown$date, 1, 4))
+  unknown$missing <- TRUE
+  stopifnot(
+    !anyNA(unknown$year), !anyNA(unknown$win_game),
+    !anyDuplicated(c(included$id, unknown$id))
+  )
+  years <- range(included$year, unknown$year)
+  do.call(rbind, lapply(seq.int(years[1], years[2]), function(start) {
+    row <- missing_bounds(start, included, unknown)
+    invalid <- unknown$year >= start & unknown$status == "invalid toss"
+    row$Invalid <- sum(invalid)
+    row$Blank <- row$Missing - row$Invalid
+    row$Missing <- NULL
+    row[c("Start", "Retained", "Net", "Blank", "Invalid", "Decisive", "Observed", "Low", "High")]
+  }))
+}
+
 missing_sample <- function(included, missing, raw, records) {
   fields <- c("id", "date", "type_of_match", "win_game", "archive")
   x <- rbind(included[fields], missing[fields])
@@ -117,7 +136,7 @@ missing_report <- function(x, ranges) {
   c(
     "# Where are the missing tosses?",
     "",
-    "Each match is either retained or excluded solely for a missing winner. Other exclusions",
+    "The tables below cover matches retained or excluded solely for a missing winner. Other exclusions",
     "including invalid winner IDs are outside these denominators. Rates refer to this extract,",
     "not all cricket played. Decisive counts missing games with a match winner. Only those",
     "can change net wins. Draws and ties still change the denominator.",
@@ -135,6 +154,11 @@ missing_report <- function(x, ranges) {
     "changes which games we study. [Early rules](../data/README.md#early-innings-choices) also varied.",
     "",
     knitr::kable(ranges, format = "pipe", digits = 2, row.names = FALSE),
+    "",
+    "The [annual sensitivity table](assignment_history.csv) also treats invalid toss IDs",
+    "as unknown. Each row includes all matches from its start year onward. Blank and",
+    "Invalid count those two kinds of unknown assignments separately. Decisive counts",
+    "matches with a match winner across both kinds. Draws and ties affect only the denominator.",
     "",
     "## By original format label",
     "",
