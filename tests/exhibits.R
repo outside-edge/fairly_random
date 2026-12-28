@@ -22,3 +22,13 @@ stopifnot(
   any(grepl("36,788|36788", missing)),
   any(grepl("1,187|1187", missing))
 )
+
+history <- read.csv("tabs/assignment_history.csv")
+stopifnot(
+  identical(history$Start, 1773:2020),
+  history$Blank[1] == 1187, history$Invalid[1] == 63,
+  history$Decisive[1] == 1016,
+  abs(history$Low[1] - 100 * (649 - 1016) / 38038) < 1e-10,
+  abs(history$High[1] - 100 * (649 + 1016) / 38038) < 1e-10,
+  all(diff(history$Blank) <= 0), all(diff(history$Invalid) <= 0)
+)

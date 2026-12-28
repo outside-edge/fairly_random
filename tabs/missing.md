@@ -1,6 +1,6 @@
 # Where are the missing tosses?
 
-Each match is either retained or excluded solely for a missing winner. Other exclusions
+The tables below cover matches retained or excluded solely for a missing winner. Other exclusions
 including invalid winner IDs are outside these denominators. Rates refer to this extract,
 not all cricket played. Decisive counts missing games with a match winner. Only those
 can change net wins. Draws and ties still change the denominator.
@@ -32,6 +32,11 @@ changes which games we study. [Early rules](../data/README.md#early-innings-choi
 |  1773|    36788| 649|    1187|      973|     1.76| -0.85| 4.27|
 |  1822|    36788| 649|     856|      647|     1.76|  0.01| 3.44|
 |  1901|    36075| 601|     487|      310|     1.67|  0.80| 2.49|
+
+The [annual sensitivity table](assignment_history.csv) also treats invalid toss IDs
+as unknown. Each row includes all matches from its start year onward. Blank and
+Invalid count those two kinds of unknown assignments separately. Decisive counts
+matches with a match winner across both kinds. Draws and ties affect only the denominator.
 
 ## By original format label
 
